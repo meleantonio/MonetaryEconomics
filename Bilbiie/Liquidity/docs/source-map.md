@@ -1,13 +1,17 @@
 # Source map
 
+[LeanEconomics/MonetaryEconomics](https://github.com/LeanEconomics/MonetaryEconomics) · [Liquidity](../README.md) · [Corrections](corrections.md)
+
 Florin O. Bilbiie, *Heterogeneous Agent Macroeconomics: A Tractable New Keynesian Framework*
-(forthcoming, MIT Press), manuscript Chapter 5, "Introducing Liquidity – Analytics of
-Precautionary Savings and iMPCs" (chapter PDF pp. 1–16; text pp. 2–14). Page numbers are those
-of the chapter PDF. The chapter numbers equations (1)–(6) and has one unnumbered proposition
+(forthcoming, MIT Press), Chapter 5, "Introducing Liquidity – Analytics of Precautionary
+Savings and iMPCs". This map uses the **forthcoming manuscript chapter PDF** (pp. 1–16,
+text pp. 2–14). There is no published Version of Record and no DOI yet. Page numbers refer to
+that PDF. The chapter numbers equations (1)–(6) and has one unnumbered proposition
 ("Proposition :", p. 10), no exercises and no appendix.
 
 **Notation.** `lam` is the book's `λ` (a reserved token in Lean); `xb`, `xbBig` are the roots
-`x_b` and `(βx_b)⁻¹`; `theta` is `Θ`; `g = (1-λχ)/s`, `a = βx`, `q = βx²`; `v0` is the Ch 4 `v₀`.
+`x_b` and `(βx_b)⁻¹`. We write `theta` for `Θ`, `a = βx`, `q = βx²` and `v0` for the Ch 4 `v₀`.
+The THANK scale is `g = (1-λχ)/s`. The compensated comparison fixes it at a reference `χ₀`.
 
 **Expectations.** `E_t` is the `Cochrane.KeynesianStickyPrices.ExpectationSystem` of the Cochrane
 `KeynesianStickyPrices` project, as in the Ch 2–4 projects (linear, monotone, constant-preserving
@@ -93,11 +97,31 @@ variables fixed; they are formalised as perfect-foresight responses to a unit in
 | p. 10 | eq. (4), the backward–forward solution | `ddPath`, `dd_quasi`, `dd_unique`, `dd_exists`, `eq_5_4` |
 | p. 10 | eq. (5), the consumption function | `eq_5_5` |
 | pp. 10–11 | Proposition (unnumbered), part (i): eq. (6) | `impc`, `imW`, `imPath`, `im_w_rec`, `im_w_bounded`, `im_unique`, `im_b_before`, `im_b_after`, `eq_5_6`, `im_exists`, `eq_5_6_thank` |
-| p. 11 | part (ii): increasing in `χ` for `t < T` | `dd_v_pos`, `im_chi_before` |
-| p. 11 | part (ii): decreasing in `χ` for `t ≥ T > 0`, "keeping fixed `dc_0/dŷ_0`" | `im_chi_after` (`t > T`, no compensation needed); `t = T`: the compensating parameter is not specified, so not formalised; counterexample without compensation `im_chi_at_false`, `im_example_xb` |
+| p. 11, part (ii) | Fixed `dc_0/dŷ_0` under the reading below. The iMPC rises with `χ` for `t < T` and falls for `t ≥ T > 0` | `im_comp_chi_before`, `im_comp_chi_at_or_after` |
+| p. 11, comparison without compensation | The signs hold for `t < T` and `t > T`, but the iMPC can rise at `t = T > 0` | `dd_v_pos`, `im_chi_before`, `im_chi_after`, `im_example_xb`, `im_chi_at_false` |
 | p. 11 | `χ = 1`, shock at `0` | `im_chi_one`, `im_chi_one_printed_ne`, `im_chi_one_printed_example` (printed `t = 0` value wrong) |
 | p. 11 | Figure 2, calibration `λ = 0.33`, `s = 0.82`, `χ = 1.4`, Fagereng et al. data | numerical and data, not formalised |
 | p. 12 | TANK iMPCs | `im_tank` |
+
+### Compensation and consequences of (6) — `IMPC`
+
+On p. 11, part (ii) fixes the time-0 contemporaneous MPC and leaves the compensating parameter
+unstated. Holding `g, x, β` fixed while varying `δ = delta s lam χ` with `χ` is a
+**reduced-form reading not attributed to Bilbiie**. For the THANK reference point we assume `0 < s < 1`,
+`0 < λ < 1`, `β > 0`, condition (1) and `λχ₀ < 1`. We then set `g = (1-λχ₀)/s` and `x = x_b`.
+The persistence and horizon comparisons below are deductions from (6).
+
+| Result | Lean |
+| --- | --- |
+| Positive `g, β`, stable `0 < x < 1`, `βx < 1`, hence `0 < q < 1` | `CompensatedIMPCParams`, `CompensatedIMPCParams.ofThank`, `CompensatedIMPCParams.q_bounds` |
+| `dc_0/dŷ_0 = 1 - gβx` fixes `g` exactly at fixed positive `β, x` | `im_zero_zero`, `im_zero_zero_eq_iff` |
+| For `T = 0` the whole path is independent of `δ` and hence of `χ`. For `t ≥ 1` and `q ≠ 1` it equals `g(1-βx)x^t` | `im_zero_independent`, `im_zero_after`, `im_comp_chi_zero` |
+| Differences between `δ₂` and `δ₁` before, at and after the shock | `im_diff_before`, `im_diff_at`, `im_diff_after` |
+| Strict increase in `δ` before a future shock and strict decrease at and after it | `im_delta_before`, `im_delta_at`, `im_delta_after`, `im_delta_at_or_after` |
+| `δ` increases strictly with `χ` on `λχ < 1` | `im_delta_strictMonoOn` |
+| At lag `k ≥ 1` the iMPC is `x^(k-1)` times its value at lag one | `im_after_geometric`, `im_after_step` |
+| At lag `k ≥ 0` the difference is `x^k` times its impact value. Its magnitude falls strictly with lag for `δ₁ ≠ δ₂` and `T > 0` | `im_diff_at_or_after`, `im_diff_step`, `im_diff_abs_strictAnti` |
+| For `δ₁ < δ₂`, the drop grows strictly with `T` at impact and at each fixed lag | `im_drop_horizon_at`, `im_drop_horizon_lag` |
 
 ## Debt quantity rule (pp. 13–14) — `DebtRule`
 

@@ -1,14 +1,14 @@
 {
-  "checked_at_utc": "2026-12-02T10:50:13.821364+00:00",
-  "theorems": 86,
+  "checked_at_utc": "2026-12-31T20:37:20.383107+00:00",
+  "theorems": 109,
   "module_theorems": {
     "BLBLiquidity/BondDemand.lean": 25,
     "BLBLiquidity/DebtDynamics.lean": 20,
     "BLBLiquidity/Oscillating.lean": 13,
-    "BLBLiquidity/IMPC.lean": 16,
+    "BLBLiquidity/IMPC.lean": 39,
     "BLBLiquidity/DebtRule.lean": 12
   },
-  "audited_declarations": 104,
+  "audited_declarations": 138,
   "declarations": [
     {
       "name": "Bilbiie.Liquidity.bdCoef",
@@ -432,6 +432,176 @@
     },
     {
       "name": "Bilbiie.Liquidity.im_chi_at_false",
+      "kind": "theorem",
+      "module": "BLBLiquidity/IMPC.lean"
+    },
+    {
+      "name": "Bilbiie.Liquidity.CompensatedIMPCParams",
+      "kind": "structure",
+      "module": "BLBLiquidity/IMPC.lean"
+    },
+    {
+      "name": "Bilbiie.Liquidity.CompensatedIMPCParams.mk",
+      "kind": "constructor",
+      "module": "BLBLiquidity/IMPC.lean"
+    },
+    {
+      "name": "Bilbiie.Liquidity.CompensatedIMPCParams.g",
+      "kind": "projection",
+      "module": "BLBLiquidity/IMPC.lean"
+    },
+    {
+      "name": "Bilbiie.Liquidity.CompensatedIMPCParams.x",
+      "kind": "projection",
+      "module": "BLBLiquidity/IMPC.lean"
+    },
+    {
+      "name": "Bilbiie.Liquidity.CompensatedIMPCParams.\u03b2",
+      "kind": "projection",
+      "module": "BLBLiquidity/IMPC.lean"
+    },
+    {
+      "name": "Bilbiie.Liquidity.CompensatedIMPCParams.hg",
+      "kind": "projection",
+      "module": "BLBLiquidity/IMPC.lean"
+    },
+    {
+      "name": "Bilbiie.Liquidity.CompensatedIMPCParams.hx0",
+      "kind": "projection",
+      "module": "BLBLiquidity/IMPC.lean"
+    },
+    {
+      "name": "Bilbiie.Liquidity.CompensatedIMPCParams.hx1",
+      "kind": "projection",
+      "module": "BLBLiquidity/IMPC.lean"
+    },
+    {
+      "name": "Bilbiie.Liquidity.CompensatedIMPCParams.h\u03b2",
+      "kind": "projection",
+      "module": "BLBLiquidity/IMPC.lean"
+    },
+    {
+      "name": "Bilbiie.Liquidity.CompensatedIMPCParams.ha1",
+      "kind": "projection",
+      "module": "BLBLiquidity/IMPC.lean"
+    },
+    {
+      "name": "Bilbiie.Liquidity.CompensatedIMPCParams.ofThank",
+      "kind": "def",
+      "module": "BLBLiquidity/IMPC.lean"
+    },
+    {
+      "name": "Bilbiie.Liquidity.CompensatedIMPCParams.q_bounds",
+      "kind": "theorem",
+      "module": "BLBLiquidity/IMPC.lean"
+    },
+    {
+      "name": "Bilbiie.Liquidity.im_zero_zero",
+      "kind": "theorem",
+      "module": "BLBLiquidity/IMPC.lean"
+    },
+    {
+      "name": "Bilbiie.Liquidity.im_zero_zero_eq_iff",
+      "kind": "theorem",
+      "module": "BLBLiquidity/IMPC.lean"
+    },
+    {
+      "name": "Bilbiie.Liquidity.im_diff_before",
+      "kind": "theorem",
+      "module": "BLBLiquidity/IMPC.lean"
+    },
+    {
+      "name": "Bilbiie.Liquidity.im_diff_at",
+      "kind": "theorem",
+      "module": "BLBLiquidity/IMPC.lean"
+    },
+    {
+      "name": "Bilbiie.Liquidity.im_diff_after",
+      "kind": "theorem",
+      "module": "BLBLiquidity/IMPC.lean"
+    },
+    {
+      "name": "Bilbiie.Liquidity.im_diff_at_or_after",
+      "kind": "theorem",
+      "module": "BLBLiquidity/IMPC.lean"
+    },
+    {
+      "name": "Bilbiie.Liquidity.im_zero_independent",
+      "kind": "theorem",
+      "module": "BLBLiquidity/IMPC.lean"
+    },
+    {
+      "name": "Bilbiie.Liquidity.im_zero_after",
+      "kind": "theorem",
+      "module": "BLBLiquidity/IMPC.lean"
+    },
+    {
+      "name": "Bilbiie.Liquidity.im_drop_horizon_at",
+      "kind": "theorem",
+      "module": "BLBLiquidity/IMPC.lean"
+    },
+    {
+      "name": "Bilbiie.Liquidity.im_drop_horizon_lag",
+      "kind": "theorem",
+      "module": "BLBLiquidity/IMPC.lean"
+    },
+    {
+      "name": "Bilbiie.Liquidity.im_delta_before",
+      "kind": "theorem",
+      "module": "BLBLiquidity/IMPC.lean"
+    },
+    {
+      "name": "Bilbiie.Liquidity.im_delta_at",
+      "kind": "theorem",
+      "module": "BLBLiquidity/IMPC.lean"
+    },
+    {
+      "name": "Bilbiie.Liquidity.im_delta_at_or_after",
+      "kind": "theorem",
+      "module": "BLBLiquidity/IMPC.lean"
+    },
+    {
+      "name": "Bilbiie.Liquidity.im_delta_after",
+      "kind": "theorem",
+      "module": "BLBLiquidity/IMPC.lean"
+    },
+    {
+      "name": "Bilbiie.Liquidity.im_delta_strictMonoOn",
+      "kind": "theorem",
+      "module": "BLBLiquidity/IMPC.lean"
+    },
+    {
+      "name": "Bilbiie.Liquidity.im_comp_chi_before",
+      "kind": "theorem",
+      "module": "BLBLiquidity/IMPC.lean"
+    },
+    {
+      "name": "Bilbiie.Liquidity.im_comp_chi_at_or_after",
+      "kind": "theorem",
+      "module": "BLBLiquidity/IMPC.lean"
+    },
+    {
+      "name": "Bilbiie.Liquidity.im_comp_chi_zero",
+      "kind": "theorem",
+      "module": "BLBLiquidity/IMPC.lean"
+    },
+    {
+      "name": "Bilbiie.Liquidity.im_after_geometric",
+      "kind": "theorem",
+      "module": "BLBLiquidity/IMPC.lean"
+    },
+    {
+      "name": "Bilbiie.Liquidity.im_after_step",
+      "kind": "theorem",
+      "module": "BLBLiquidity/IMPC.lean"
+    },
+    {
+      "name": "Bilbiie.Liquidity.im_diff_step",
+      "kind": "theorem",
+      "module": "BLBLiquidity/IMPC.lean"
+    },
+    {
+      "name": "Bilbiie.Liquidity.im_diff_abs_strictAnti",
       "kind": "theorem",
       "module": "BLBLiquidity/IMPC.lean"
     },
@@ -963,6 +1133,176 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Bilbiie.Liquidity.CompensatedIMPCParams": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.Liquidity.CompensatedIMPCParams.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.Liquidity.CompensatedIMPCParams.g": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.Liquidity.CompensatedIMPCParams.x": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.Liquidity.CompensatedIMPCParams.\u03b2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.Liquidity.CompensatedIMPCParams.hg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.Liquidity.CompensatedIMPCParams.hx0": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.Liquidity.CompensatedIMPCParams.hx1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.Liquidity.CompensatedIMPCParams.h\u03b2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.Liquidity.CompensatedIMPCParams.ha1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.Liquidity.CompensatedIMPCParams.ofThank": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.Liquidity.CompensatedIMPCParams.q_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.Liquidity.im_zero_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.Liquidity.im_zero_zero_eq_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.Liquidity.im_diff_before": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.Liquidity.im_diff_at": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.Liquidity.im_diff_after": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.Liquidity.im_diff_at_or_after": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.Liquidity.im_zero_independent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.Liquidity.im_zero_after": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.Liquidity.im_drop_horizon_at": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.Liquidity.im_drop_horizon_lag": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.Liquidity.im_delta_before": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.Liquidity.im_delta_at": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.Liquidity.im_delta_at_or_after": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.Liquidity.im_delta_after": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.Liquidity.im_delta_strictMonoOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.Liquidity.im_comp_chi_before": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.Liquidity.im_comp_chi_at_or_after": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.Liquidity.im_comp_chi_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.Liquidity.im_after_geometric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.Liquidity.im_after_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.Liquidity.im_diff_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.Liquidity.im_diff_abs_strictAnti": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Bilbiie.Liquidity.im_chi_one": [
       "propext",
       "Classical.choice",
@@ -1063,18 +1403,18 @@
     "BLBLiquidity/BondDemand.lean": "123f30ae53f84ada7f38937a1f2f0fdb30792b3e765750fd075067b483d95a47",
     "BLBLiquidity/DebtDynamics.lean": "cb79a7f8fd082c6478f14a676bc54e06f3c1b6c0126d29913ed514b6173597b3",
     "BLBLiquidity/Oscillating.lean": "adb0d14c5cc92930660a2a2f5c51353012e5c5d3867f9319def62453d39707b1",
-    "BLBLiquidity/IMPC.lean": "9aa15c64f2f8d110ce5e24230d9ffce4bec8f95611475810ff68a007ce47d1a9",
+    "BLBLiquidity/IMPC.lean": "07592329bb05e08cd3ceffadfeee54c7f9cdf31a61da430fd5e7332291ac59ec",
     "BLBLiquidity/DebtRule.lean": "f25433caeef5e84f6cfb757160cd6cedd82fc23b21b82d4afd21a66bb512195b",
     "BLBLiquidity.lean": "19073d25900926d4c0d13974adcb8d213e66551f8133994f0d2d9ca5e6adb49e",
     "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
     "lakefile.toml": "e748f142d8b877e061929d251deecb3b7b1595471664733f63eb44bf47ecfb71",
     "lake-manifest.json": "64eedc1a4ffde89ffcf7af846c8bb03cdf10139072734115efa482dc2b8eb927",
-    "proof-manifest.json": "120c640107591e25082b76a5c610dbe38eb16caa58bc2b3d2d0d9a4fd889bf59",
+    "proof-manifest.json": "65cdec18f0afc21284f951c014e5f37decbd45a00c78ce59c6d2e506ab21a6e6",
     "scripts/verify.py": "11c83b7a68f40c1db2b14eafb53aa761aa8dd2f849c47664cdc803ddc78d75ff",
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
   },
-  "fresh_audit_sha256": "d24991cb8a498e42a2d5ffb44a54c6d445c825a805b81d3d738c59e78b9d3dd3",
+  "fresh_audit_sha256": "bad3186ef43126104e08cb4f7beac57fa3a0ec128afedddf790adc25efbc3873",
   "lean_toolchain": "leanprover/lean4:v4.34.0",
   "scope": "Introducing Liquidity: Precautionary Savings and iMPCs (Ch 5)",
-  "source": "Florin O. Bilbiie, Heterogeneous Agent Macroeconomics: A Tractable New Keynesian Framework (forthcoming, MIT Press), manuscript, Chapter 5"
+  "source": "Florin O. Bilbiie, Heterogeneous Agent Macroeconomics: A Tractable New Keynesian Framework (forthcoming, MIT Press), Chapter 5, pp. 2\u201314, including p. 11, part (ii). Forthcoming manuscript chapter PDF. No published Version of Record or DOI yet."
 }
