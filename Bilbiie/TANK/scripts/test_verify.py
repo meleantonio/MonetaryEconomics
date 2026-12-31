@@ -164,8 +164,10 @@ for check in checks:
         self.assertGreater(len(declarations), sum(counts.values()))
         for declaration in declarations:
             self.assertIn("#print axioms " + declaration["name"], fresh)
-        self.assertTrue(any(d["kind"] == "constructor" for d in declarations))
-        self.assertTrue(any(d["kind"] == "projection" for d in declarations))
+        if any(d["kind"] in {"structure", "inductive", "class"} for d in declarations):
+            self.assertTrue(any(d["kind"] == "constructor" for d in declarations))
+        if any(d["kind"] in {"structure", "class"} for d in declarations):
+            self.assertTrue(any(d["kind"] == "projection" for d in declarations))
         for library in verify.libraries(config):
             self.assertNotIn("import " + library, fresh)
 
