@@ -1243,18 +1243,21 @@ Authors: Robert Kirkby
 -/
 
 /-!
-# Intertemporal MPCs in the general THANK: the proposition (6)
+# Intertemporal MPCs in the general THANK
 
-Bilbiie, *Heterogeneous Agent Macroeconomics*, Ch 5, "iMPCs in the General THANK: Analytics meets
-Quantitative meets the Data", pp. 10–12. The iMPC `dc_t/dŷ_T` is the response of consumption
-at `t` to a one-time unit change of disposable income at `T`, all else fixed (`db_0 = 0`, real
-rate at its steady state). Under perfect foresight (sequences `ℕ → ℝ`; the iMPCs are the
-coefficients of a linear map, so a unit impulse computes them), the debt response is the unique
-bounded solution of (3) with `b_0 = 0`, and (2) gives consumption.
+Florin O. Bilbiie, *Heterogeneous Agent Macroeconomics: A Tractable New Keynesian Framework*
+(forthcoming, MIT Press), Chapter 5, pp. 10–12, especially p. 11, part (ii). The source is a
+forthcoming manuscript chapter PDF. There is no published Version of Record or DOI yet.
 
-We write `a = βx` and `q = βx²` for a root `x` of the characteristic polynomial of (3)
-(`Θ = x + (βx)⁻¹`), and `g = (1-λχ)/s`. The proposition (printed "Proposition :", unnumbered)
-is `eq_5_6`.
+The iMPC `dc_t/dŷ_T` is the response of consumption at `t` to a one-time unit change of disposable
+income at `T`, all else fixed (`db_0 = 0`, real rate at its steady state). Under perfect foresight
+the iMPCs are coefficients of a linear map on sequences `ℕ → ℝ`, so a unit impulse computes them.
+The debt response is the unique bounded solution of (3) with `b_0 = 0`, and (2) gives consumption.
+
+We write `a = βx` and `q = βx²` for a root `x` of (3) with `Θ = x + (βx)⁻¹`. In THANK,
+`g = (1-λχ)/s`. Part (ii) of the unnumbered proposition holds `dc_0/dŷ_0` fixed but leaves the
+compensating parameter unstated. Holding `g`, `x` and `β` fixed while varying `δ` with `χ` is a
+**reduced-form reading not attributed to Bilbiie**.
 
 ## Main results
 
@@ -1265,11 +1268,20 @@ is `eq_5_6`.
 * `eq_5_6` (p. 10, part (i)): `dc_t/dŷ_T` equals the printed three-case formula (6) for every
   bounded solution of (3) with `b_0 = 0` (`impc`); `eq_5_6_thank`: the same with `x = x_b`,
   `g = (1-λχ)/s` and the Ch 4 `δ` under condition (1).
-* `im_chi_before`, `im_chi_after` (p. 11, part (ii)): with `x = x_b` under (1), the iMPCs are
-  strictly increasing in `χ` for `t < T` and strictly decreasing for `t > T` (no compensation
-  needed); `im_chi_at_false`: at `t = T > 0` the response can rise with `χ` (the book's
-  "keeping fixed `dc_0/dŷ_0`" names no compensating parameter, so that case is not formalised
-  beyond this counterexample).
+* `im_zero_zero` gives `dc_0/dŷ_0 = 1 - gβx`. At fixed positive `x, β` this pins down `g`
+  (`im_zero_zero_eq_iff`). For `T = 0`, the entire path is independent of `δ`
+  (`im_zero_independent`, `im_zero_after`).
+* `im_diff_before`, `im_diff_at`, `im_diff_after` give exact differences in (6). Under
+  `CompensatedIMPCParams`, the iMPC rises strictly in `δ` before a future shock and falls
+  strictly at and after it (`im_delta_before`, `im_delta_at_or_after`).
+* `CompensatedIMPCParams.ofThank` fixes `g = (1-λχ₀)/s` and `x = x_b` under (1). On `λχ < 1`,
+  `im_delta_strictMonoOn` transfers the signs to `χ` (`im_comp_chi_before`,
+  `im_comp_chi_at_or_after`). At `T = 0` the response is constant in `χ` (`im_comp_chi_zero`).
+* Further consequences of (6) include geometric propagation at rate `x` after the shock
+  (`im_after_geometric`, `im_after_step`, `im_diff_step`). For a future shock the absolute
+  difference decreases strictly with lag for distinct coefficients (`im_diff_abs_strictAnti`).
+  For `δ₁ < δ₂` the drop grows strictly with the horizon at impact and at each fixed lag
+  (`im_drop_horizon_at`, `im_drop_horizon_lag`).
 * `im_chi_one`, `im_chi_one_printed_ne`, `im_chi_one_printed_example` (p. 11): with `χ = 1`
   and `T = 0`, `dc_0/dŷ_0 = 1 - (1-λ)/s·βx_b` and `dc_t/dŷ_0 = (1-λ)/s(1-βx_b)x_b^t` for
   `t ≥ 1`; the printed `t = 0` value `1 - (1-λ)/s + (1-λ)/s(1-βx_b)(1-x_b)/(1-βx_b²)` is wrong.
@@ -1281,8 +1293,8 @@ is `eq_5_6`.
 
 * p. 11: the `χ = 1`, `t = 0` iMPC is printed `1 - (1-λ)/s + (1-λ)/s(1-βx_b)(1-x_b)/(1-βx_b²)`;
   (6) at `t = T = 0` gives `1 - (1-λ)/s·βx_b`; they differ by `(1-λ)/s·(1-βx_b)²x_b/(1-βx_b²)`.
-* p. 11, part (ii): proved for `t < T` and `t > T` without compensation; at `t = T` the claim
-  fails without it (`im_chi_at_false`).
+* Without compensation, `im_chi_before` and `im_chi_after` still give the signs off impact
+  under (1). At `t = T > 0` the response can then rise with `χ` (`im_chi_at_false`).
 * p. 11: "Figure 1 plots the iMPCs" refers to Figure 2.
 -/
 
@@ -1617,6 +1629,211 @@ theorem im_chi_at_false :
   · simp only [impc, lt_irrefl, ↓reduceIte]
     unfold delta
     norm_num
+
+/-! ## Compensation in (6) -/
+
+/-- The fixed parameters of the compensated comparison. The varying coefficient `δ` is free. -/
+structure CompensatedIMPCParams where
+  g : ℝ
+  x : ℝ
+  β : ℝ
+  hg : 0 < g
+  hx0 : 0 < x
+  hx1 : x < 1
+  hβ : 0 < β
+  ha1 : β * x < 1
+
+/-- Fix the scale at the reference value `χ₀` and the stable root under condition (1). -/
+noncomputable def CompensatedIMPCParams.ofThank (s lam β χ₀ : ℝ) (hs0 : 0 < s) (hs1 : s < 1)
+    (hl : 0 < lam) (hl1 : lam < 1) (hβ : 0 < β) (h1 : 1 - β < (1 - s) / lam)
+    (hχ₀ : lam * χ₀ < 1) : CompensatedIMPCParams where
+  g := (1 - lam * χ₀) / s
+  x := xb s lam β
+  β := β
+  hg := div_pos (sub_pos.mpr hχ₀) hs0
+  hx0 := dd_xb_pos hs0 hl hl1.le hβ
+  hx1 := ((dd_xb_stable_iff hs0 hs1 hl hl1 hβ).mpr h1).2
+  hβ := hβ
+  ha1 := (dd_beta_xb_lt_one hs0 hs1 hl hl1 hβ h1).2
+
+/-- The geometric factor `q = βx²` lies strictly between zero and one. -/
+theorem CompensatedIMPCParams.q_bounds (p : CompensatedIMPCParams) :
+    0 < p.β * p.x ^ 2 ∧ p.β * p.x ^ 2 < 1 := by
+  rw [sq, ← mul_assoc]
+  exact ⟨mul_pos (mul_pos p.hβ p.hx0) p.hx0,
+    (mul_lt_of_lt_one_right (mul_pos p.hβ p.hx0) p.hx1).trans p.ha1⟩
+
+/-- The time-0 contemporaneous MPC in (6) is independent of `δ`. -/
+theorem im_zero_zero (g δ x β : ℝ) : impc g δ x β 0 0 = 1 - g * (β * x) := by
+  simp [impc]
+
+/-- At fixed positive `β` and `x`, matching `dc_0/dŷ_0` is equivalent to matching the scale `g`. -/
+theorem im_zero_zero_eq_iff {g₁ g₂ δ₁ δ₂ x β : ℝ} (hβ : 0 < β) (hx : 0 < x) :
+    impc g₁ δ₁ x β 0 0 = impc g₂ δ₂ x β 0 0 ↔ g₁ = g₂ := by
+  rw [im_zero_zero, im_zero_zero, sub_right_inj, mul_left_inj' (mul_pos hβ hx).ne']
+
+/-- Before the shock, the change in (6) is proportional to `δ₂ - δ₁`. -/
+theorem im_diff_before {g δ₁ δ₂ x β : ℝ} {T t : ℕ} (htT : t < T) :
+    impc g δ₂ x β T t - impc g δ₁ x β T t =
+      (δ₂ - δ₁) * g / (1 - β * x ^ 2) * (β * x) ^ (T - t) *
+        (1 - x + x * (1 - β * x) * (β * x ^ 2) ^ t) := by
+  simp only [impc, htT, ↓reduceIte]
+  ring
+
+/-- At impact the change has factors `δ₁ - δ₂` and `1 - q^T`. -/
+theorem im_diff_at (g δ₁ δ₂ x β : ℝ) (T : ℕ) :
+    impc g δ₂ x β T T - impc g δ₁ x β T T =
+      (δ₁ - δ₂) * (x * g * (1 - β * x) / (1 - β * x ^ 2)) * (1 - (β * x ^ 2) ^ T) := by
+  simp only [impc, lt_irrefl, ↓reduceIte]
+  ring
+
+/-- After the shock the change carries the additional factor `x^(t-T)`. -/
+theorem im_diff_after {g δ₁ δ₂ x β : ℝ} {T t : ℕ} (htT : T < t) :
+    impc g δ₂ x β T t - impc g δ₁ x β T t =
+      x ^ (t - T) * ((δ₁ - δ₂) * (x * g * (1 - β * x) / (1 - β * x ^ 2)) *
+        (1 - (β * x ^ 2) ^ T)) := by
+  simp only [impc, htT.not_gt, htT.ne', ↓reduceIte]
+  ring
+
+/-- The compensated difference propagates geometrically starting at impact itself. -/
+theorem im_diff_at_or_after {g δ₁ δ₂ x β : ℝ} {T t : ℕ} (htT : T ≤ t) :
+    impc g δ₂ x β T t - impc g δ₁ x β T t =
+      x ^ (t - T) * (impc g δ₂ x β T T - impc g δ₁ x β T T) := by
+  rcases htT.eq_or_lt with rfl | h
+  · rw [Nat.sub_self, pow_zero, one_mul]
+  · rw [im_diff_after h, im_diff_at]
+
+/-- For a shock at zero the whole path is independent of `δ`, even before cancelling `1 - q`. -/
+theorem im_zero_independent (g δ₁ δ₂ x β : ℝ) (t : ℕ) :
+    impc g δ₁ x β 0 t = impc g δ₂ x β 0 t := by
+  rw [← sub_eq_zero, im_diff_at_or_after (Nat.zero_le t), im_zero_zero, im_zero_zero,
+    sub_self, mul_zero]
+
+/-- After a shock at zero, the common path simplifies when `1 - q ≠ 0`. -/
+theorem im_zero_after {g δ x β : ℝ} (hq : 1 - β * x ^ 2 ≠ 0) {t : ℕ} (ht : 1 ≤ t) :
+    impc g δ x β 0 t = g * (1 - β * x) * x ^ t := by
+  simp only [impc, Nat.not_lt_zero, Nat.ne_of_gt ht, ↓reduceIte, Nat.sub_zero, pow_zero, mul_one]
+  rw [show 1 - x * δ + x * (δ - β * x) = 1 - β * x ^ 2 by ring, mul_right_comm,
+    div_mul_cancel₀ _ hq]
+
+/-! ## Horizon and sign of the compensated change -/
+
+/-- For `δ₁ < δ₂`, the impact drop increases strictly with the horizon, starting at zero. -/
+theorem im_drop_horizon_at (p : CompensatedIMPCParams) {δ₁ δ₂ : ℝ} (hδ : δ₁ < δ₂) :
+    StrictMono (fun T => impc p.g δ₁ p.x p.β T T - impc p.g δ₂ p.x p.β T T) := by
+  intro T₁ T₂ hT
+  simp only [im_diff_at]
+  obtain ⟨hq0, hq1⟩ := p.q_bounds
+  exact mul_lt_mul_of_pos_left (sub_lt_sub_left (pow_right_strictAnti₀ hq0 hq1 hT) 1)
+    (mul_pos (sub_pos.mpr hδ)
+      (div_pos (mul_pos (mul_pos p.hx0 p.hg) (sub_pos.mpr p.ha1)) (sub_pos.mpr hq1)))
+
+/-- At any fixed lag `k`, the drop is `x^k` times the impact drop and hence increases with `T`. -/
+theorem im_drop_horizon_lag (p : CompensatedIMPCParams) {δ₁ δ₂ : ℝ} (hδ : δ₁ < δ₂) (k : ℕ) :
+    StrictMono (fun T => impc p.g δ₁ p.x p.β T (T + k) - impc p.g δ₂ p.x p.β T (T + k)) := by
+  intro T₁ T₂ hT
+  simp only [im_diff_at_or_after (Nat.le_add_right _ k), Nat.add_sub_cancel_left]
+  exact mul_lt_mul_of_pos_left (im_drop_horizon_at p hδ hT) (pow_pos p.hx0 k)
+
+/-- With the time-0 MPC fixed, a higher `δ` strictly raises consumption before the shock. -/
+theorem im_delta_before (p : CompensatedIMPCParams) {T t : ℕ} (htT : t < T) :
+    StrictMono (fun δ => impc p.g δ p.x p.β T t) := by
+  intro δ₁ δ₂ hδ
+  rw [← sub_pos, im_diff_before htT]
+  obtain ⟨hq0, hq1⟩ := p.q_bounds
+  exact mul_pos
+    (mul_pos (div_pos (mul_pos (sub_pos.mpr hδ) p.hg) (sub_pos.mpr hq1))
+      (pow_pos (mul_pos p.hβ p.hx0) _))
+    (add_pos (sub_pos.mpr p.hx1)
+      (mul_pos (mul_pos p.hx0 (sub_pos.mpr p.ha1)) (pow_pos hq0 _)))
+
+/-- The impact drop is strictly positive for a positive horizon because it vanishes at zero. -/
+theorem im_delta_at (p : CompensatedIMPCParams) {T : ℕ} (hT : 0 < T) :
+    StrictAnti (fun δ => impc p.g δ p.x p.β T T) := by
+  intro δ₁ δ₂ hδ
+  simpa only [im_zero_zero, sub_self, sub_pos] using im_drop_horizon_at p hδ hT
+
+/-- At and after a future shock the iMPC is strictly decreasing in `δ` at fixed `g, x, β`. -/
+theorem im_delta_at_or_after (p : CompensatedIMPCParams) {T t : ℕ} (hT : 0 < T) (htT : T ≤ t) :
+    StrictAnti (fun δ => impc p.g δ p.x p.β T t) := by
+  intro δ₁ δ₂ hδ
+  rw [← sub_pos, im_diff_at_or_after htT]
+  exact mul_pos (pow_pos p.hx0 _) (sub_pos.mpr (im_delta_at p hT hδ))
+
+/-- In particular, the strict decrease persists at every date strictly after a future shock. -/
+theorem im_delta_after (p : CompensatedIMPCParams) {T t : ℕ} (hT : 0 < T) (htT : T < t) :
+    StrictAnti (fun δ => impc p.g δ p.x p.β T t) :=
+  im_delta_at_or_after p hT htT.le
+
+/-- The Ch 4 coefficient increases strictly on `λχ < 1`. Only the upper bounds on `s, λ`
+are needed for this step. -/
+theorem im_delta_strictMonoOn {s lam : ℝ} (hs1 : s < 1) (hl1 : lam < 1) :
+    StrictMonoOn (delta s lam) {χ | lam * χ < 1} := by
+  intro χ₁ hχ₁ χ₂ hχ₂ hχ
+  unfold delta
+  rw [add_lt_add_iff_left, div_lt_div_iff₀ (sub_pos.mpr hχ₁) (sub_pos.mpr hχ₂), ← sub_pos]
+  convert mul_pos (mul_pos (sub_pos.mpr hχ) (sub_pos.mpr hs1)) (sub_pos.mpr hl1) using 1
+  ring
+
+/-- Reduced-form reading of part (ii) before the shock. Only `δ` varies with `χ`. -/
+theorem im_comp_chi_before {s lam β χ₀ : ℝ} (hs0 : 0 < s) (hs1 : s < 1) (hl : 0 < lam)
+    (hl1 : lam < 1) (hβ : 0 < β) (h1 : 1 - β < (1 - s) / lam) (hχ₀ : lam * χ₀ < 1)
+    {T t : ℕ} (htT : t < T) :
+    StrictMonoOn (fun χ => impc ((1 - lam * χ₀) / s) (delta s lam χ) (xb s lam β) β T t)
+      {χ | lam * χ < 1} := by
+  let p := CompensatedIMPCParams.ofThank s lam β χ₀ hs0 hs1 hl hl1 hβ h1 hχ₀
+  exact (im_delta_before p htT).comp_strictMonoOn (im_delta_strictMonoOn hs1 hl1)
+
+/-- Reduced-form reading of part (ii) at impact and thereafter for a future shock. -/
+theorem im_comp_chi_at_or_after {s lam β χ₀ : ℝ} (hs0 : 0 < s) (hs1 : s < 1) (hl : 0 < lam)
+    (hl1 : lam < 1) (hβ : 0 < β) (h1 : 1 - β < (1 - s) / lam) (hχ₀ : lam * χ₀ < 1)
+    {T t : ℕ} (hT : 0 < T) (htT : T ≤ t) :
+    StrictAntiOn (fun χ => impc ((1 - lam * χ₀) / s) (delta s lam χ) (xb s lam β) β T t)
+      {χ | lam * χ < 1} := by
+  let p := CompensatedIMPCParams.ofThank s lam β χ₀ hs0 hs1 hl hl1 hβ h1 hχ₀
+  exact (im_delta_at_or_after p hT htT).comp_strictMonoOn (im_delta_strictMonoOn hs1 hl1)
+
+/-- At `T = 0`, varying `χ` through `δ` alone leaves every iMPC unchanged. -/
+theorem im_comp_chi_zero (g s lam x β χ₁ χ₂ : ℝ) (t : ℕ) :
+    impc g (delta s lam χ₁) x β 0 t = impc g (delta s lam χ₂) x β 0 t :=
+  im_zero_independent g _ _ x β t
+
+/-! ## Persistence after the shock -/
+
+/-- From the first post-shock date onward the iMPC follows a geometric path with ratio `x`. -/
+theorem im_after_geometric {g δ x β : ℝ} {T k : ℕ} (hk : 1 ≤ k) :
+    impc g δ x β T (T + k) = x ^ (k - 1) * impc g δ x β T (T + 1) := by
+  have ht : T < T + k := Nat.lt_add_of_pos_right hk
+  have ht₁ : T < T + 1 := Nat.lt_succ_self T
+  simp only [impc, ht.not_gt, ht.ne', ht₁.not_gt, ht₁.ne', ↓reduceIte,
+    Nat.add_sub_cancel_left, pow_one]
+  rw [show x ^ k = x ^ (k - 1) * x by rw [← pow_succ, Nat.sub_add_cancel hk]]
+  ring
+
+/-- Each additional post-shock period multiplies the response by `x`. -/
+theorem im_after_step {g δ x β : ℝ} {T k : ℕ} (hk : 1 ≤ k) :
+    impc g δ x β T (T + k + 1) = x * impc g δ x β T (T + k) := by
+  rw [Nat.add_assoc, im_after_geometric (Nat.le_succ_of_le hk), im_after_geometric hk,
+    Nat.succ_sub_one, ← mul_assoc, ← pow_succ', Nat.sub_add_cancel hk]
+
+/-- The compensated difference has the same one-period propagation factor. -/
+theorem im_diff_step {g δ₁ δ₂ x β : ℝ} {T k : ℕ} (hk : 1 ≤ k) :
+    impc g δ₂ x β T (T + k + 1) - impc g δ₁ x β T (T + k + 1) =
+      x * (impc g δ₂ x β T (T + k) - impc g δ₁ x β T (T + k)) := by
+  rw [im_after_step hk, im_after_step hk, mul_sub]
+
+/-- For distinct coefficients and a future shock, the magnitude of the compensated difference
+decreases strictly in the lag, including the step from impact to the first post-shock date. -/
+theorem im_diff_abs_strictAnti (p : CompensatedIMPCParams) {δ₁ δ₂ : ℝ} (hδ : δ₁ ≠ δ₂)
+    {T : ℕ} (hT : 0 < T) :
+    StrictAnti (fun k => |impc p.g δ₂ p.x p.β T (T + k) - impc p.g δ₁ p.x p.β T (T + k)|) := by
+  intro k₁ k₂ hk
+  simp only [im_diff_at_or_after (Nat.le_add_right _ _), Nat.add_sub_cancel_left, abs_mul,
+    abs_pow, abs_of_pos p.hx0]
+  exact mul_lt_mul_of_pos_right (pow_right_strictAnti₀ p.hx0 p.hx1 hk)
+    (abs_pos.mpr (sub_ne_zero.mpr ((im_delta_at p hT).injective.ne hδ.symm)))
+
+/-! ## Special cases -/
 
 /-- Bilbiie, Ch 5, p. 11: with acyclical inequality `χ = 1` (so `δ = 1`, `g = (1-λ)/s`) and a
 shock at `T = 0`, (6) gives `dc_0/dŷ_0 = 1 - gβx` and `dc_t/dŷ_0 = g(1-βx)x^t` for `t ≥ 1`
@@ -2087,6 +2304,40 @@ set_option linter.style.longLine false
 #print axioms Bilbiie.Liquidity.im_chi_after
 #print axioms Bilbiie.Liquidity.im_example_xb
 #print axioms Bilbiie.Liquidity.im_chi_at_false
+#print axioms Bilbiie.Liquidity.CompensatedIMPCParams
+#print axioms Bilbiie.Liquidity.CompensatedIMPCParams.mk
+#print axioms Bilbiie.Liquidity.CompensatedIMPCParams.g
+#print axioms Bilbiie.Liquidity.CompensatedIMPCParams.x
+#print axioms Bilbiie.Liquidity.CompensatedIMPCParams.β
+#print axioms Bilbiie.Liquidity.CompensatedIMPCParams.hg
+#print axioms Bilbiie.Liquidity.CompensatedIMPCParams.hx0
+#print axioms Bilbiie.Liquidity.CompensatedIMPCParams.hx1
+#print axioms Bilbiie.Liquidity.CompensatedIMPCParams.hβ
+#print axioms Bilbiie.Liquidity.CompensatedIMPCParams.ha1
+#print axioms Bilbiie.Liquidity.CompensatedIMPCParams.ofThank
+#print axioms Bilbiie.Liquidity.CompensatedIMPCParams.q_bounds
+#print axioms Bilbiie.Liquidity.im_zero_zero
+#print axioms Bilbiie.Liquidity.im_zero_zero_eq_iff
+#print axioms Bilbiie.Liquidity.im_diff_before
+#print axioms Bilbiie.Liquidity.im_diff_at
+#print axioms Bilbiie.Liquidity.im_diff_after
+#print axioms Bilbiie.Liquidity.im_diff_at_or_after
+#print axioms Bilbiie.Liquidity.im_zero_independent
+#print axioms Bilbiie.Liquidity.im_zero_after
+#print axioms Bilbiie.Liquidity.im_drop_horizon_at
+#print axioms Bilbiie.Liquidity.im_drop_horizon_lag
+#print axioms Bilbiie.Liquidity.im_delta_before
+#print axioms Bilbiie.Liquidity.im_delta_at
+#print axioms Bilbiie.Liquidity.im_delta_at_or_after
+#print axioms Bilbiie.Liquidity.im_delta_after
+#print axioms Bilbiie.Liquidity.im_delta_strictMonoOn
+#print axioms Bilbiie.Liquidity.im_comp_chi_before
+#print axioms Bilbiie.Liquidity.im_comp_chi_at_or_after
+#print axioms Bilbiie.Liquidity.im_comp_chi_zero
+#print axioms Bilbiie.Liquidity.im_after_geometric
+#print axioms Bilbiie.Liquidity.im_after_step
+#print axioms Bilbiie.Liquidity.im_diff_step
+#print axioms Bilbiie.Liquidity.im_diff_abs_strictAnti
 #print axioms Bilbiie.Liquidity.im_chi_one
 #print axioms Bilbiie.Liquidity.im_chi_one_printed_ne
 #print axioms Bilbiie.Liquidity.im_chi_one_printed_example

@@ -1,8 +1,11 @@
 # Corrections and departures
 
-Bilbiie, *Heterogeneous Agent Macroeconomics*, manuscript Chapter 5. Page numbers are those of
-the chapter PDF; items 1, 4, 6 and 11 were checked on the page images (pp. 4, 5, 8, 9, 11, 13),
-the others on the text layer and by algebra.
+[LeanEconomics/MonetaryEconomics](https://github.com/LeanEconomics/MonetaryEconomics) · [Liquidity](../README.md) · [Source map](source-map.md)
+
+Florin O. Bilbiie, *Heterogeneous Agent Macroeconomics: A Tractable New Keynesian Framework*
+(forthcoming, MIT Press), Chapter 5. Page numbers refer to the **forthcoming manuscript chapter PDF**.
+There is no published Version of Record and no DOI yet. Items 1, 4, 6 and 11 were checked on the
+page images (pp. 4, 5, 8, 9, 11, 13), the others on the text layer and by algebra.
 
 ## Errors and imprecisions
 
@@ -46,18 +49,34 @@ the others on the text layer and by algebra.
    `β > 1 - (1-s)/λ`": proved as an iff for `0 < s < 1`, `0 < λ < 1`, `β > 0`
    (`dd_xb_stable_iff`); the roots are always real (`dd_disc_nonneg`).
 
-9. **The proposition (p. 10).** Printed "Proposition :" with no number and no header; it is
-   formalised as `eq_5_6` (part (i)) and `im_chi_before`, `im_chi_after` (part (ii)). Formula (6)
-   is correct as printed (`eq_5_6`, `eq_5_6_thank`).
+9. **The proposition (p. 10).** The proposition is unnumbered. Part (i) gives formula (6),
+   which is correct as printed (`eq_5_6`, `eq_5_6_thank`). Part (ii) requires a choice of
+   compensation, discussed next.
 
-10. **Part (ii) of the proposition (p. 11).** "increasing with `χ` when `t < T` and decreasing
-    with `χ` when `t ≥ T > 0` (keeping fixed the time-0 contemporaneous MPC `dc_0/dŷ_0`)". For
-    `t < T` and for `t > T` the monotonicity holds without any compensation (`im_chi_before`,
-    `im_chi_after`, using `(1-s) - λ(1-βx_b) > 0` under (1), `dd_v_pos`). At `t = T` it fails
-    without compensation: at `β = s = 1/2`, `λ = 2/5` (`x_b = 1/2`, `im_example_xb`) and `T = 1`,
-    `dc_1/dŷ_1` is `29/80` at `χ = 1` and `31/80` at `χ = 3/2` (`im_chi_at_false`). The book
-    does not say which parameter adjusts to keep `dc_0/dŷ_0` fixed, so the compensated claim at
-    `t = T` is not formalised.
+10. **Part (ii) of the proposition (p. 11).** The manuscript holds the time-0 contemporaneous
+    MPC `dc_0/dŷ_0` fixed but leaves the compensating parameter unstated. Equation (6) gives
+    `dc_0/dŷ_0 = 1 - gβx` for every `δ` (`im_zero_zero`). With `x, β` fixed and positive, two
+    such MPCs agree exactly when the two scales `g` agree (`im_zero_zero_eq_iff`).
+
+    **Compensated comparison.** Holding `g` fixed while varying `δ` with `χ` is a
+    **reduced-form reading not attributed to Bilbiie**. With `0 < s < 1`, `0 < λ < 1`, `β > 0`,
+    condition (1) and `λχ₀ < 1`, `CompensatedIMPCParams.ofThank` sets `x = x_b` and fixes
+    `g = (1-λχ₀)/s`. Only `δ = 1 + (χ-1)(1-s)/(1-λχ)` varies. This comparison specifies no
+    adjustment to the underlying THANK parameters.
+
+    On `λχ < 1`, `δ` increases strictly with `χ` (`im_delta_strictMonoOn`). For `T > 0` the iMPC
+    therefore rises strictly before the shock (`im_comp_chi_before`) and falls strictly at
+    impact and thereafter (`im_comp_chi_at_or_after`). In fact, for `δ₁ < δ₂` the drop at
+    `t = T + k` equals `x^k (δ₂-δ₁) xg(1-βx)(1-q^T)/(1-q)`, where `q = βx²`
+    (`im_diff_at`, `im_diff_at_or_after`). Since `0 < q < 1`, the drop grows with the horizon
+    at each fixed lag. At `T = 0` it vanishes for every `k`, which explains the restriction
+    to future shocks (`im_comp_chi_zero`).
+
+    **Without compensation.** When `g = (1-λχ)/s` moves with `χ`, the signs still hold for
+    `t < T` and `t > T` (`im_chi_before`, `im_chi_after`, using `dd_v_pos` under (1)).
+    At impact the iMPC can rise. For `β = s = 1/2`, `λ = 2/5` (`x_b = 1/2`, `im_example_xb`)
+    and `T = 1`, `dc_1/dŷ_1` rises from `29/80` at `χ = 1` to `31/80` at `χ = 3/2`
+    (`im_chi_at_false`).
 
 11. **The `χ = 1` iMPCs (p. 11).** Printed:
     `∂c_0/∂ŷ_0 = 1 - (1-λ)/s + (1-λ)/s·(1-βx_b)(1-x_b)/(1-βx_b²)`. (6) at `t = T = 0`, `δ = 1`
